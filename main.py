@@ -1,5 +1,4 @@
-import asyncio
-from aiogram.utils import formatting
+import asyncio, logging
 from aiogram import Bot, Dispatcher
 from aiogram.exceptions import (
     TelegramNetworkError,
@@ -32,21 +31,23 @@ from handlers.users.anketa import rt as anketa
 from handlers.users.tugma import rt as tugma
 from handlers.users.animation import rt as animation
 from handlers.users.shared import rt as shared
+from handlers.users.Tour import rt as Tour
+from handlers.users.inline_gif import rt as Inline_gif
 dp = Dispatcher()
 async def main():
     bot = Bot(BOT_TOKEN)
-    dp.include_router(start)
-    dp.include_router(info)
-    dp.include_router(prezident)
-    dp.include_router(car)
+    # dp.include_router(start)
+    # dp.include_router(info)
+    # dp.include_router(prezident)
+    # dp.include_router(car)
     # dp.include_router(AdminGroup)
     # dp.include_router(group)
     # dp.include_router(private)
     # dp.include_router(adminfilter)
     # dp.include_router(formatting)
-    dp.include_router(time)
+    # dp.include_router(time)
     # dp.include_router(message)
-    dp.include_router(admin)
+    # dp.include_router(admin)
     # dp.include_router(me)
     # dp.include_router(kuchuk)
     # dp.include_router(random_kuchuk)
@@ -56,15 +57,17 @@ async def main():
     # dp.include_router(ChatMember)
     # dp.include_router(contact)
     # dp.include_router(test)
-    dp.include_router(AntiRek)
-    dp.include_router(anketa)
-    dp.include_router(tugma)
-    dp.include_router(animation)
-    dp.include_router(shared)
+    # dp.include_router(AntiRek)
+    # dp.include_router(anketa)
+    # dp.include_router(tugma)
+    # dp.include_router(animation)
+    # dp.include_router(shared)
+    # dp.include_router(Tour)
+    dp.include_router(Inline_gif)
     await dp.start_polling(bot)
 if __name__ == "__main__":
     try:
-        print("bot ishga tushdi")
+        logging.basicConfig(level=logging.INFO)
         asyncio.run(main())
     except KeyboardInterrupt:
         print("bot to'xtatildi")
