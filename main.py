@@ -33,6 +33,9 @@ from handlers.users.animation import rt as animation
 from handlers.users.shared import rt as shared
 from handlers.users.Tour import rt as Tour
 from handlers.users.inline_gif import rt as Inline_gif
+from handlers.users.inline_photo import rt as Inline_photo
+from handlers.users.inline_contact import rt as Inline_contact
+from handlers.users.inline_location import rt as Inline_location
 dp = Dispatcher()
 async def main():
     bot = Bot(BOT_TOKEN)
@@ -64,6 +67,9 @@ async def main():
     # dp.include_router(shared)
     # dp.include_router(Tour)
     dp.include_router(Inline_gif)
+    dp.include_router(Inline_photo)
+    dp.include_router(Inline_contact)
+    dp.include_router(Inline_location)
     await dp.start_polling(bot)
 if __name__ == "__main__":
     try:
