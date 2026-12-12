@@ -36,11 +36,14 @@ from handlers.users.inline_gif import rt as Inline_gif
 from handlers.users.inline_photo import rt as Inline_photo
 from handlers.users.inline_contact import rt as Inline_contact
 from handlers.users.inline_location import rt as Inline_location
+from handlers.users.subscription import rt as subs
+from handlers.users.force_join import rt as join
 dp = Dispatcher()
 async def main():
     bot = Bot(BOT_TOKEN)
+    dp.include_router(join)
+    dp.include_router(info)
     # dp.include_router(start)
-    # dp.include_router(info)
     # dp.include_router(prezident)
     # dp.include_router(car)
     # dp.include_router(AdminGroup)
@@ -66,10 +69,10 @@ async def main():
     # dp.include_router(animation)
     # dp.include_router(shared)
     # dp.include_router(Tour)
-    dp.include_router(Inline_gif)
-    dp.include_router(Inline_photo)
-    dp.include_router(Inline_contact)
-    dp.include_router(Inline_location)
+    # dp.include_router(Inline_gif)
+    # dp.include_router(Inline_photo)
+    # dp.include_router(Inline_contact)
+    # dp.include_router(Inline_location)
     await dp.start_polling(bot)
 if __name__ == "__main__":
     try:
