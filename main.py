@@ -38,41 +38,16 @@ from handlers.users.inline_contact import rt as Inline_contact
 from handlers.users.inline_location import rt as Inline_location
 from handlers.users.subscription import rt as subs
 from handlers.users.force_join import rt as join
+from handlers.users.register import rt as register
 dp = Dispatcher()
 async def main():
     bot = Bot(BOT_TOKEN)
-    dp.include_router(join)
-    dp.include_router(info)
-    # dp.include_router(start)
-    # dp.include_router(prezident)
-    # dp.include_router(car)
-    # dp.include_router(AdminGroup)
-    # dp.include_router(group)
-    # dp.include_router(private)
-    # dp.include_router(adminfilter)
-    # dp.include_router(formatting)
-    # dp.include_router(time)
-    # dp.include_router(message)
-    # dp.include_router(admin)
-    # dp.include_router(me)
-    # dp.include_router(kuchuk)
-    # dp.include_router(random_kuchuk)
-    # dp.include_router(random_mushuk)
-    # dp.include_router(mushuk)
-    # dp.include_router(ChatPhoto)
-    # dp.include_router(ChatMember)
-    # dp.include_router(contact)
-    # dp.include_router(test)
-    # dp.include_router(AntiRek)
-    # dp.include_router(anketa)
-    # dp.include_router(tugma)
-    # dp.include_router(animation)
-    # dp.include_router(shared)
-    # dp.include_router(Tour)
-    # dp.include_router(Inline_gif)
-    # dp.include_router(Inline_photo)
-    # dp.include_router(Inline_contact)
-    # dp.include_router(Inline_location)
+    dp.include_routers(
+        register,
+
+
+    )
+
     await dp.start_polling(bot)
 if __name__ == "__main__":
     try:

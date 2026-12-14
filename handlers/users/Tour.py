@@ -46,6 +46,5 @@ async def nomer_handler(msg: types.Message, state: FSMContext):
     await state.update_data(nomer=msg.text)
     data = await state.get_data()
     await state.clear()
-    overall = ""
     print(data)
 
